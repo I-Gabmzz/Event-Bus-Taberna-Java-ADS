@@ -1,6 +1,6 @@
 package events;
 
-public final class BebidaServidaEvent {
+public class BebidaServidaEvent {
 
     private final int mesaId;
     private final String bebida;

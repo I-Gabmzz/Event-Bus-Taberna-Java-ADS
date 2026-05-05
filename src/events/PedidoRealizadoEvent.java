@@ -2,7 +2,7 @@ package events;
 
 import java.util.List;
 
-public final class PedidoRealizadoEvent {
+public class PedidoRealizadoEvent {
 
     private final int mesaId;
     private final String pedidoId;

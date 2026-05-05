@@ -1,6 +1,6 @@
 package events;
 
-public final class BandaTocandoEvent {
+public class BandaTocandoEvent {
 
     private final String nombreBanda;
     private final String nombreCancion;
