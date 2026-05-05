@@ -32,17 +32,17 @@ public class Main {
         System.out.println();
 
         banda.tocarCancion(
-                "Los Recoditos",
-                "Culpable tu",
-                180
+                "Los Seguidores de Dijkstra",
+                "El Algoritmo del Amor",
+                180,
+                1
         );
 
-        System.out.println();
-
         banda.tocarCancion(
-                "Imagine Dragons",
-                "Enemy",
-                420
+                "DragonForce",
+                "Through the Fire and Flames",
+                420,
+                3
         );
 
         System.out.println("\n========================================");
