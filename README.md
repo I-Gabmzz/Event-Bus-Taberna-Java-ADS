@@ -24,6 +24,60 @@ En lugar de que una clase llame directamente a otra, los componentes publican ev
 
 ---
 
+## Requisitos para ejecutar el proyecto
+
+Para ejecutar el proyecto se necesita tener instalado:
+
+- Java Development Kit, versión 17 o superior.
+- Un editor o IDE compatible con Java.
+
+También puede ejecutarse desde terminal usando `javac` y `java`.
+
+---
+
+## Forma fácil de ejecución usando IDE
+
+Esta es la forma recomendada si se desea ejecutar el proyecto de manera sencilla.
+
+### Opción con IntelliJ IDEA, Eclipse, NetBeans o Visual Studio Code
+
+1. Descargar o clonar el repositorio.
+2. Abrir el proyecto en el IDE.
+3. Verificar que la carpeta `src` esté marcada como carpeta de código fuente.
+4. Abrir el archivo:
+
+```text
+src/Main.java
+```
+
+5. Ejecutar el método `main`.
+
+En IntelliJ IDEA, normalmente basta con abrir `Main.java` y presionar el botón de ejecución que aparece junto al método:
+
+```java
+public static void main(String[] args)
+```
+
+Esta opción no requiere escribir comandos manualmente, siempre que el IDE detecte correctamente el proyecto Java.
+
+---
+
+## Forma avanzada de ejecución usando terminal
+
+Desde la raíz del proyecto, compilar con:
+
+```bash
+javac -d out src/Main.java src/bus/*.java src/components/*.java src/events/*.java
+```
+
+Después de compilar, ejecutar con:
+
+```bash
+java -cp out Main
+```
+
+---
+
 ## Patrón arquitectónico utilizado
 
 El proyecto implementa el patrón **Publisher/Subscriber**.
@@ -200,7 +254,8 @@ No conoce directamente a `Barra`, `Cocina` ni `PanelLED`.
 
 Es suscriptor y publicador.
 
-Se suscribe a `PedidoRealizadoEvent`.  
+Se suscribe a `PedidoRealizadoEvent`.
+
 Cuando detecta que el pedido contiene una bebida, simula su preparación durante 2 segundos y publica un `BebidaServidaEvent`.
 
 ---
@@ -209,7 +264,8 @@ Cuando detecta que el pedido contiene una bebida, simula su preparación durante
 
 Es suscriptor y publicador.
 
-Se suscribe a `PedidoRealizadoEvent`.  
+Se suscribe a `PedidoRealizadoEvent`.
+
 Cuando detecta que el pedido contiene comida, simula su preparación durante 5 segundos y publica un `ComidaPreparadaEvent`.
 
 ---
@@ -312,61 +368,74 @@ src/
 
 ---
 
-## Requisitos para ejecutar el proyecto
+## Flujo esperado en consola
 
-Para ejecutar el proyecto se necesita tener instalado:
-
-- Java Development Kit, versión 17 o superior.
-- Un editor o IDE compatible con Java.
-
-También puede ejecutarse desde terminal usando `javac` y `java`.
-
----
-
-## Forma fácil de ejecución usando IDE
-
-Esta es la forma recomendada si se desea ejecutar el proyecto de manera sencilla.
-
-### Opción con IntelliJ IDEA, Eclipse, NetBeans o Visual Studio Code
-
-1. Descargar o clonar el repositorio.
-2. Abrir el proyecto en el IDE.
-3. Verificar que la carpeta `src` esté marcada como carpeta de código fuente.
-4. Abrir el archivo:
+Al ejecutar el programa, se muestra una simulación parecida a la siguiente:
 
 ```text
-src/Main.java
+╔════════════════════════════════════════════════════╗
+║        LA TABERNA DEL BUS DE EVENTOS              ║
+╚════════════════════════════════════════════════════╝
+
+[MAIN] Inicializando componentes de la taberna
+[MAIN] Suscriptores registrados correctamente en el EventBus.
+
+────────────────────────────────────────────────────
+1. Flujo de pedido
+────────────────────────────────────────────────────
+[SISTEMA DE PEDIDOS] Pedido registrado en Mesa 5
+[BARRA] Pedido recibido. Preparando bebida: cerveza (2s)
+[COCINA] Pedido recibido. Preparando comida: hamburguesa (5s)
+[PANEL LED] Nuevo pedido en Mesa 5: [cerveza, hamburguesa]
+
+────────────────────────────────────────────────────
+2. Flujo musical en paralelo
+────────────────────────────────────────────────────
+[BANDA] Canción programada: El Algoritmo del Amor de Los Seguidores de Dijkstra en 1s
+[BANDA] Canción programada: Through the Fire and Flames de DragonForce en 3s
+
+[MAIN] La simulación continúa mientras Barra, Cocina y Banda trabajan en paralelo
+[BANDA] Los Seguidores de Dijkstra está tocando: El Algoritmo del Amor
+[SISTEMA DE SONIDO] Ajustando ecualizador para: El Algoritmo del Amor
+[PANEL LED] Ahora toca Los Seguidores de Dijkstra con: El Algoritmo del Amor
+[BARRA] Bebida lista: cerveza
+[PANEL LED] Bebida servida en Mesa 5: cerveza
+[BANDA] DragonForce está tocando: Through the Fire and Flames
+[SISTEMA DE SONIDO] Ajustando ecualizador para: Through the Fire and Flames
+[PANEL LED] Ahora toca DragonForce con: Through the Fire and Flames
+[SISTEMA DE HUMO] Canción épica detectada. Activando humo escénico.
+[COCINA] Plato listo: hamburguesa
+[PANEL LED] Comida preparada para Pedido pedido_123: hamburguesa
+
+╔════════════════════════════════════════════════════╗
+║              SIMULACIÓN FINALIZADA                ║
+╚════════════════════════════════════════════════════╝
 ```
-
-5. Ejecutar el método `main`.
-
-En IntelliJ IDEA, normalmente basta con abrir `Main.java` y presionar el botón de ejecución que aparece junto al método:
-
-```java
-public static void main(String[] args)
-```
-
-Esta opción no requiere escribir comandos manualmente, siempre que el IDE detecte correctamente el proyecto Java.
 
 ---
 
-## Forma avanzada de ejecución usando terminal
+## Cumplimiento de la actividad
 
-Desde la raíz del proyecto, compilar con:
+El proyecto cumple con los criterios principales solicitados en la actividad.
 
-```bash
-javac -d out src/Main.java src/bus/*.java src/components/*.java src/events/*.java
+### Funcionalidad correcta
+
+El sistema se ejecuta sin errores y el flujo principal funciona correctamente:
+
+```text
+PedidoRealizadoEvent
+        ↓
+Barra y Cocina reaccionan
+        ↓
+BebidaServidaEvent y ComidaPreparadaEvent se publican
+        ↓
+PanelLED muestra las notificaciones correspondientes
 ```
 
-Después de compilar, ejecutar con:
-
-```bash
-java -cp out Main
-```
+Además, la banda publica `BandaTocandoEvent`, y este evento es recibido por `SistemaDeSonido`, `PanelLED` y `SistemaDeHumo`.
 
 ---
 
----
 ### Desacoplamiento y diseño
 
 Los componentes no tienen referencias directas entre sí.
@@ -412,6 +481,17 @@ if (event.getNombreCancion().equalsIgnoreCase("Through the Fire and Flames")) {
 La adición de este componente no requiere modificar `Banda`, `EventBus`, `SistemaDeSonido` ni `PanelLED`.
 
 ---
+
+## Conclusión
+
+Este proyecto demuestra el uso del patrón arquitectónico **Publisher/Subscriber** mediante un `EventBus` implementado en Java.
+
+La solución permite que los componentes de la taberna se comuniquen de forma desacoplada mediante eventos, evitando dependencias directas entre clases. Además, el uso de multihilos permite representar acciones concurrentes, como la preparación de bebidas, la preparación de comida y la ejecución musical de la banda.
+
+Gracias a esta arquitectura, el sistema puede extenderse fácilmente agregando nuevos suscriptores sin afectar el funcionamiento de los componentes existentes.
+
+---
+
 ## Autor
 
-Angel Gabriel Manjarrez Moreno ( 1197503 )
+Angel Gabriel Manjarrez Moreno (1197503)
