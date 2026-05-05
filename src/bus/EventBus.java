@@ -1,34 +1,43 @@
 package bus;
 
-import java.util.*;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class EventBus {
 
-    private final Map<Class<?>, List<EventSubscriber<?>>> subscribers = new HashMap<>();
+    private final Map<Class<?>, List<EventSubscriber<?>>> subscribers = new ConcurrentHashMap<>();
 
     public <T> void suscribir(Class<T> eventType, EventSubscriber<T> subscriber) {
         subscribers
-                .computeIfAbsent(eventType, key -> new ArrayList<>())
+                .computeIfAbsent(eventType, key -> new CopyOnWriteArrayList<>())
                 .add(subscriber);
     }
 
     public <T> void desuscribir(Class<T> eventType, EventSubscriber<T> subscriber) {
-        List<EventSubscriber<?>> lista = subscribers.get(eventType);
+        List<EventSubscriber<?>> eventSubscribers = subscribers.get(eventType);
 
-        if (lista != null) {
-            lista.remove(subscriber);
+        if (eventSubscribers != null) {
+            eventSubscribers.remove(subscriber);
         }
     }
 
     @SuppressWarnings("unchecked")
     public <T> void publicar(T event) {
-        Class<?> eventType = event.getClass();
-        List<EventSubscriber<?>> lista = subscribers.get(eventType);
+        if (event == null) {
+            return;
+        }
 
-        if (lista != null) {
-            for (EventSubscriber<?> subscriber : lista) {
-                ((EventSubscriber<T>) subscriber).onEvent(event);
-            }
+        Class<?> eventType = event.getClass();
+        List<EventSubscriber<?>> eventSubscribers = subscribers.get(eventType);
+
+        if (eventSubscribers == null || eventSubscribers.isEmpty()) {
+            return;
+        }
+
+        for (EventSubscriber<?> subscriber : eventSubscribers) {
+            ((EventSubscriber<T>) subscriber).onEvent(event);
         }
     }
 }
