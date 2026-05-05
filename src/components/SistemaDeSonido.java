@@ -10,7 +10,6 @@ public class SistemaDeSonido {
     }
 
     private void ajustarSonido(BandaTocandoEvent event) {
-        System.out.println("[SISTEMA DE SONIDO] Ajustando ecualizador para: "
-                + event.getNombreCancion());
+        System.out.println("[SISTEMA DE SONIDO] Ajustando ecualizador para: " + event.getNombreCancion());
     }
 }
