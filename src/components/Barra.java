@@ -5,14 +5,19 @@ import events.BebidaServidaEvent;
 import events.PedidoRealizadoEvent;
 
 import java.util.List;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 public class Barra {
 
     private final EventBus eventBus;
-    private final List<String> bebidas = List.of("cerveza", "agua", "refresco", "café");
+    private final ScheduledExecutorService executor;
+    private final List<String> bebidas = List.of("cerveza", "agua", "refresco", "café", "cafe");
 
     public Barra(EventBus eventBus) {
         this.eventBus = eventBus;
+        this.executor = Executors.newSingleThreadScheduledExecutor();
         this.eventBus.suscribir(PedidoRealizadoEvent.class, this::atenderPedido);
     }
 
@@ -25,12 +30,15 @@ public class Barra {
     }
 
     private void prepararBebida(int mesaId, String bebida) {
-        try {
-            System.out.println("[BARRA] Preparando bebida: " + bebida);
-            Thread.sleep(2000);
+        System.out.println("[BARRA] Pedido recibido. Preparando bebida: " + bebida + " (2s)");
+
+        executor.schedule(() -> {
+            System.out.println("[BARRA] Bebida lista: " + bebida);
             eventBus.publicar(new BebidaServidaEvent(mesaId, bebida));
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
+        }, 2, TimeUnit.SECONDS);
+    }
+
+    public void cerrar() {
+        executor.shutdown();
     }
 }
